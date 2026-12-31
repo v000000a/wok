@@ -1,5 +1,8 @@
 # wok — a from-scratch PyTorch chat + code model
 
+[![GitHub](https://img.shields.io/badge/GitHub-v000000a%2Fwok-blue)](https://github.com/v000000a/wok)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
 No pretrained weights, no pretrained tokenizer, no base model. Everything is trained from scratch in PyTorch on public datasets. Built to **train on a free Colab T4** and **run fast on a 12-core CPU** (int8 quantized, ~90 tok/s for the 100M model).
 
 ## Architecture
