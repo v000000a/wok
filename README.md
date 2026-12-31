@@ -163,24 +163,6 @@ wok is trained on public data with no content filters, refusal training, or RLHF
 **Disclaimer:** wok has no guardrails. If you tell it to run `sudo rm -rf /* --no-preserve-root`, it'll generate that command. If you tell it to delete `C:\Windows\System32`, it'll generate that too. The model does not refuse harmful requests. You are responsible for what you do with its output. Do not give it access to systems you don't own, and do not execute its suggestions without review.
 You own the model and control its usage. No corporate policy is enforced on you, but you bear full responsibility for how it's used.
 
-## Vector real-time layer (preview)
+## License
 
-`wok/vector/` is the cross-platform real-time layer (audio + video + computer use) that will back **wok-realtime**. It runs on any Linux and Windows 10+.
-
-Optional dependencies (install for full functionality):
-```bash
-pip install mss sounddevice                 # screen capture, audio
-# Linux input control (Wayland-safe, relative deltas): pip install evdev
-# Windows input control: built-in (ctypes/SendInput), no install needed
-pip install pywebview                       # Skydive-style transparent HTML overlay (preferred)
-pip install PyQt5                           # fallback overlay backend
-```
-
-Run a dry-run demo (synthetic model step, no model required):
-```bash
-python scripts/run_vector.py --dry-run            # demo (synthetic model step)
-python scripts/run_vector.py --provider openai --api-key sk-...   # use ChatGPT
-python scripts/run_vector.py --provider gemini --api-key AIza...  # use Gemini
-```
-
-Target OSes: any Linux (X11/Wayland via mss) and Windows 10+. macOS is not a target.
+Apache 2.0. See [LICENSE](LICENSE).
