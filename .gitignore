@@ -13,3 +13,6 @@ eval_results.json
 
 # OS
 .DS_Store
+
+# Interactive examples (local only)
+examples/
