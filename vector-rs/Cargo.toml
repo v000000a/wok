@@ -1,0 +1,21 @@
+[package]
+name = "wok-vector"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Screen capture
+# Input control
+enigo = { version = "0.2", features = ["x11rb", "wayland"] }
+# HTTP client for model calls
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Webview overlay
+wry = "0.40"
+tao = "0.28"
+# Image processing
+image = "0.25"
+# Async runtime
+tokio = { version = "1", features = ["full"] }

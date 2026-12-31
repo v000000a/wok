@@ -1,0 +1,5 @@
+# Optional deps for wok/vector (Vector real-time layer)
+mss>=9.0
+sounddevice>=0.4
+pywebview>=4.0
+evdev>=1.6; sys_platform == "linux"

@@ -1,0 +1,15 @@
+# Data and checkpoints (too large for git)
+data/
+ckpt/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Eval results
+eval_results.json
+
+# OS
+.DS_Store

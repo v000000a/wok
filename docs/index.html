@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wok</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#fafafa; --fg:#1a1a1a; --muted:#666; --accent:#2d7d32; --code:#f4f4f4; --border:#e5e5e5; }
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.75 Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:900px;margin:0 auto;padding:3rem 1.5rem}
+h1{font:700 3.2rem/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;margin:0 0 .5rem}
+h1 .dot{color:var(--accent)}
+.tag{font:400 1.15rem/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--muted);margin:0 0 2.5rem}
+h2{font:600 1.35rem/1.3 "Helvetica Neue",Arial,sans-serif;margin:3.5rem 0 1rem;letter-spacing:-.01em}
+p{margin:0 0 1.2rem}
+ul{margin:0 0 1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+code{font:14px/1.5 "SF Mono",Menlo,monospace;background:var(--code);padding:.1rem .35rem;border-radius:3px}
+pre{background:var(--code);padding:1.2rem 1.4rem;border-radius:6px;overflow-x:auto;font:14px/1.5 "SF Mono",Menlo,monospace;border:1px solid var(--border);margin:1rem 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.links{font:500 1rem/1 "Helvetica Neue",Arial,sans-serif;margin:2rem 0}
+.links a{margin-right:1.5rem}
+footer{color:var(--muted);font:400 .85rem/1 "Helvetica Neue",Arial,sans-serif;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+</style>
+</head>
+<body>
+<nav style="padding:1.5rem 2rem 0;text-align:left">
+  <a href="https://github.com/andrew/wok" style="margin-right:1.5rem">GitHub</a>
+  <a href="#quickstart" style="margin-right:1.5rem">Quickstart</a>
+  <a href="wok-realtime.md">Realtime roadmap</a>
+</nav>
+<div class="wrap">
+  <h1>wok<span class="dot">.</span></h1>
+  <p class="tag">A 100M-parameter chat and code language model. Train it from scratch on a free Colab GPU, run it locally at ~75 tokens per second on a CPU. No API keys.</p>
+
+  <hr>
+
+  <h2>What it is</h2>
+  <p>wok is a decoder-only transformer (768 dim, 12 layers, 2048 context, 32k BPE vocab) trained from scratch on public web and code data. It includes a tokenizer, pretraining, supervised fine-tuning with tool calling, int8 CPU inference, an OpenAI-compatible server, and a web UI.</p>
+
+  <h2>Quickstart</h2>
+  <pre><code>pip install -r requirements.txt
+wok pull          # download latest checkpoint
+wok chat          # interactive chat (int8, tools on)
+wok run "def fib(n):"   # one-shot generation</code></pre>
+
+  <hr>
+  <h2>Specs</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem 2rem;font-size:.95rem">
+    <div>100,094,208 parameters</div>
+    <div>768 dim · 12 layers · 12 heads</div>
+    <div>4 KV heads (GQA)</div>
+    <div>2048 context length</div>
+    <div>32002 vocab (32k BPE + 7 special)</div>
+    <div>RMSNorm · RoPE · SwiGLU</div>
+    <div>Tied embeddings</div>
+    <div>~75 tok/s decode (int8 CPU)</div>
+    <div>~10 hr train on free Colab T4</div>
+    <div>500M token pretrain corpus</div>
+  </div>
+
+  <h2>Tool calling</h2>
+  <p>Native special tokens for tool calls. Supports calc, python, time, and echo. Multi-turn conversations with tool execution and results fed back into context.</p>
+
+  <hr>
+  <h2>Roadmap</h2>
+  <div style="font-size:.95rem;line-height:1.8">
+    <p><strong>Phase 1 — wok (current).</strong> 100M param chat + code model. Pretraining (500M tokens) → SFT (80k samples, chat/code/tools) → DPO. Target: ~75 tok/s on CPU.</p>
+    <p><strong>Phase 2 — wok-realtime.</strong> Multimodal model: 16 kHz audio + 11–15 FPS video input, computer use (screen understanding, click/type/scroll). Skydive-style transparent overlay UI. Linux + Windows 10+.</p>
+    <p><strong>Phase 3 — Vector layer.</strong> Real-time fusion of audio + video streams (not screenshot loops). Barge-in detection, mouse-takeover safety, sensitive-action confirmation. See <a href="wok-realtime.md">full plan</a>.</p>
+  </div>
+
+  <hr>
+  <h2>License</h2>
+  <p>Apache 2.0.</p>
+
+  <footer>Built from scratch. No pretrained weights. No API keys.</footer>
+</div>
+</body>
+</html>
